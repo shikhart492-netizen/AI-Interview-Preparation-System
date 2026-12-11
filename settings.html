@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Settings</title>
+
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/interview.css">
+        <link rel="stylesheet" href="css/responsive.css">
+
+    </head>
+
+    <body>
+
+        <header class="top-header">
+
+            <div class="logo">
+                AI Interview Prep
+            </div>
+
+            <div class="header-right">
+
+                <button class="theme-btn" data-theme-toggle>
+                    🌙
+                </button>
+
+                <a href="dashboard.html" class="back-btn">
+                    Dashboard
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <main class="page-container">
+
+            <div class="page-heading">
+
+                <h1>⚙️ Settings</h1>
+
+                <p>
+                    Manage your application preferences.
+                </p>
+
+            </div>
+
+
+            <div class="settings-container">
+
+
+                <div class="settings-section">
+
+                    <h2>🎨 Appearance</h2>
+
+                    <div class="setting-row">
+
+                        <div>
+                            <h3>Dark Mode</h3>
+                            <p>
+                                Change between light and dark theme.
+                            </p>
+                        </div>
+
+                        <button class="theme-switch" data-theme-toggle>
+                            🌙 Toggle Theme
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="settings-section">
+
+                    <h2>🔔 Notifications</h2>
+
+                    <div class="setting-row">
+
+                        <div>
+                            <h3>Practice Reminders</h3>
+
+                            <p>
+                                Receive reminders for interview practice.
+                            </p>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input type="checkbox" id="notificationToggle">
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="settings-section">
+
+                    <h2>👤 Account</h2>
+
+                    <div class="setting-buttons">
+
+                        <button class="danger-btn" onclick="resetData()">
+                            🗑 Reset Demo Data
+                        </button>
+
+                        <button class="logout-btn" onclick="logoutUser()">
+                            🚪 Logout
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <script src="js/main.js"></script>
+        <script src="js/theme.js"></script>
+        <script src="js/auth.js"></script>
+
+        <script>
+
+            const notificationToggle =
+                document.getElementById("notificationToggle");
+
+
+            notificationToggle.checked =
+                localStorage.getItem("notifications") === "true";
+
+
+            notificationToggle.addEventListener(
+                "change",
+                function () {
+
+                    localStorage.setItem(
+                        "notifications",
+                        this.checked
+                    );
+
+                }
+            );
+
+
+            function resetData() {
+
+                const confirmReset =
+                    confirm(
+                        "Are you sure you want to reset demo data?"
+                    );
+
+                if (!confirmReset) return;
+
+
+                localStorage.removeItem("interviewHistory");
+                localStorage.removeItem("lastInterviewScore");
+                localStorage.removeItem("lastInterviewRole");
+                localStorage.removeItem("lastInterviewAnswers");
+                localStorage.removeItem("resumeUploaded");
+
+                alert("Demo data has been reset.");
+
+                location.reload();
+
+            }
+
+        </script>
+
+    </body>
+
+</html>

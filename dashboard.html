@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+        <meta charset="UTF-8">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Dashboard | AI InterviewPro</title>
+
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/dashboard.css">
+        <link rel="stylesheet" href="css/responsive.css">
+
+    </head>
+
+    <body class="dashboard-page">
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+
+            <a href="dashboard.html" class="sidebar-brand">
+
+                <span class="brand-icon">AI</span>
+
+                <span>
+                    Interview<span>Pro</span>
+                </span>
+
+            </a>
+
+
+            <nav class="sidebar-nav">
+
+
+                <p class="nav-heading">
+                    MAIN MENU
+                </p>
+
+
+                <a href="dashboard.html" class="sidebar-link active">
+
+                    <span>🏠</span>
+                    Dashboard
+
+                </a>
+
+
+                <a href="interview.html" class="sidebar-link">
+
+                    <span>🤖</span>
+                    AI Mock Interview
+
+                </a>
+
+
+                <a href="technical.html" class="sidebar-link">
+
+                    <span>💻</span>
+                    Technical Practice
+
+                </a>
+
+
+                <a href="hr.html" class="sidebar-link">
+
+                    <span>👔</span>
+                    HR Interview
+
+                </a>
+
+
+                <a href="mcq.html" class="sidebar-link">
+
+                    <span>🧠</span>
+                    MCQ Practice
+
+                </a>
+
+
+                <a href="coding.html" class="sidebar-link">
+
+                    <span>⌨️</span>
+                    Coding Practice
+
+                </a>
+
+
+                <p class="nav-heading">
+                    PERFORMANCE
+                </p>
+
+
+                <a href="analytics.html" class="sidebar-link">
+
+                    <span>📊</span>
+                    Analytics
+
+                </a>
+
+
+                <a href="history.html" class="sidebar-link">
+
+                    <span>📜</span>
+                    Interview History
+
+                </a>
+
+
+                <a href="achievements.html" class="sidebar-link">
+
+                    <span>🏆</span>
+                    Achievements
+
+                </a>
+
+
+                <p class="nav-heading">
+                    ACCOUNT
+                </p>
+
+
+                <a href="profile.html" class="sidebar-link">
+
+                    <span>👤</span>
+                    My Profile
+
+                </a>
+
+
+                <a href="resume.html" class="sidebar-link">
+
+                    <span>📄</span>
+                    Resume
+
+                </a>
+
+
+                <a href="settings.html" class="sidebar-link">
+
+                    <span>⚙️</span>
+                    Settings
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <button onclick="toggleTheme()" class="sidebar-action">
+
+                    <span id="themeIcon">
+                        🌙
+                    </span>
+
+                    <span>
+                        Change Theme
+                    </span>
+
+                </button>
+
+
+                <button onclick="logout()" class="sidebar-action logout">
+
+                    <span>🚪</span>
+
+                    <span>
+                        Logout
+                    </span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN -->
+
+        <main class="dashboard-main">
+
+
+            <!-- TOPBAR -->
+
+            <header class="dashboard-header">
+
+
+                <button class="mobile-menu" onclick="toggleSidebar()">
+
+                    ☰
+
+                </button>
+
+
+                <div>
+
+                    <h2>
+                        Dashboard
+                    </h2>
+
+                    <p>
+                        Your interview preparation overview
+                    </p>
+
+                </div>
+
+
+                <div class="header-actions">
+
+
+                    <button class="notification-btn">
+                        🔔
+                        <span></span>
+                    </button>
+
+
+                    <button class="theme-toggle" onclick="toggleTheme()">
+
+                        🌙
+
+                    </button>
+
+
+                    <a href="profile.html" class="user-mini">
+
+                        <div class="avatar">
+                            ST
+                        </div>
+
+                        <div>
+
+                            <strong id="headerName">
+                                Student
+                            </strong>
+
+                            <small>
+                                BCA Student
+                            </small>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENT -->
+
+            <div class="dashboard-container">
+
+
+                <!-- WELCOME -->
+
+                <section class="welcome-card">
+
+
+                    <div>
+
+                        <span>
+                            WELCOME BACK 👋
+                        </span>
+
+                        <h1>
+                            Ready for your next interview?
+                        </h1>
+
+                        <p>
+                            Practice today and improve your
+                            interview confidence.
+                        </p>
+
+                    </div>
+
+
+                    <button class="btn btn-white" onclick="startInterview()">
+
+                        🚀 Start Interview
+
+                    </button>
+
+
+                </section>
+
+
+                <!-- STATS -->
+
+                <section class="stats-grid">
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon purple">
+                            🎯
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Total Interviews
+                            </span>
+
+                            <h3>
+                                12
+                            </h3>
+
+                            <small class="positive">
+                                ↑ 3 this week
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon green">
+                            📈
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Average Score
+                            </span>
+
+                            <h3>
+                                82%
+                            </h3>
+
+                            <small class="positive">
+                                ↑ 6% improvement
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon orange">
+                            💡
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Questions Solved
+                            </span>
+
+                            <h3>
+                                86
+                            </h3>
+
+                            <small>
+                                14 this week
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon blue">
+                            🏆
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Achievements
+                            </span>
+
+                            <h3>
+                                8
+                            </h3>
+
+                            <small>
+                                2 new badges
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                </section>
+
+
+                <!-- MAIN DASHBOARD GRID -->
+
+                <section class="dashboard-grid">
+
+
+                    <!-- AI INTERVIEW -->
+
+                    <div class="dashboard-card">
+
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <span class="card-label">
+                                    AI MOCK INTERVIEW
+                                </span>
+
+                                <h2>
+                                    Start Your Practice
+                                </h2>
+
+                            </div>
+
+                            <span class="online-status">
+                                <span></span>
+                                AI Online
+                            </span>
+
+                        </div>
+
+
+                        <p class="card-description">
+
+                            Select your target job role and
+                            practice a personalized interview.
+
+                        </p>
+
+
+                        <div class="role-grid">
+
+
+                            <button class="role-card" onclick="selectRole('Frontend Developer')">
+
+                                <span>🌐</span>
+
+                                <strong>
+                                    Frontend Developer
+                                </strong>
+
+                                <small>
+                                    HTML • CSS • JavaScript
+                                </small>
+
+                            </button>
+
+
+                            <button class="role-card" onclick="selectRole('Java Developer')">
+
+                                <span>☕</span>
+
+                                <strong>
+                                    Java Developer
+                                </strong>
+
+                                <small>
+                                    Java • OOP • SQL
+                                </small>
+
+                            </button>
+
+
+                            <button class="role-card" onclick="selectRole('Data Analyst')">
+
+                                <span>📊</span>
+
+                                <strong>
+                                    Data Analyst
+                                </strong>
+
+                                <small>
+                                    SQL • Excel • Python
+                                </small>
+
+                            </button>
+
+
+                            <button class="role-card" onclick="selectRole('Software Developer')">
+
+                                <span>💻</span>
+
+                                <strong>
+                                    Software Developer
+                                </strong>
+
+                                <small>
+                                    DSA • OOP • DBMS
+                                </small>
+
+                            </button>
+
+
+                        </div>
+
+
+                        <button class="btn btn-primary full-btn" onclick="startInterview()">
+
+                            Start AI Mock Interview →
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- QUICK PRACTICE -->
+
+                    <div class="dashboard-card">
+
+
+                        <div class="card-header">
+
+                            <h2>
+                                Quick Practice
+                            </h2>
+
+                        </div>
+
+
+                        <a href="technical.html" class="quick-item">
+
+                            <span>💻</span>
+
+                            <div>
+
+                                <strong>
+                                    Technical Questions
+                                </strong>
+
+                                <small>
+                                    Practice technical concepts
+                                </small>
+
+                            </div>
+
+                            <b>→</b>
+
+                        </a>
+
+
+                        <a href="hr.html" class="quick-item">
+
+                            <span>👔</span>
+
+                            <div>
+
+                                <strong>
+                                    HR Questions
+                                </strong>
+
+                                <small>
+                                    Improve your HR answers
+                                </small>
+
+                            </div>
+
+                            <b>→</b>
+
+                        </a>
+
+
+                        <a href="mcq.html" class="quick-item">
+
+                            <span>🧠</span>
+
+                            <div>
+
+                                <strong>
+                                    MCQ Practice
+                                </strong>
+
+                                <small>
+                                    Test your knowledge
+                                </small>
+
+                            </div>
+
+                            <b>→</b>
+
+                        </a>
+
+
+                        <a href="resume.html" class="quick-item">
+
+                            <span>📄</span>
+
+                            <div>
+
+                                <strong>
+                                    Resume Analysis
+                                </strong>
+
+                                <small>
+                                    Get resume-based questions
+                                </small>
+
+                            </div>
+
+                            <b>→</b>
+
+                        </a>
+
+                    </div>
+
+
+                </section>
+
+
+                <!-- BOTTOM -->
+
+                <section class="bottom-grid">
+
+
+                    <!-- HISTORY -->
+
+                    <div class="dashboard-card">
+
+
+                        <div class="card-header">
+
+                            <h2>
+                                Recent Interviews
+                            </h2>
+
+                            <a href="history.html" class="view-link">
+
+                                View All
+
+                            </a>
+
+                        </div>
+
+
+                        <div class="history-row">
+
+                            <div class="history-left">
+
+                                <div class="history-icon">
+                                    🌐
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Frontend Developer
+                                    </strong>
+
+                                    <small>
+                                        Today • 10 Questions
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                            <strong class="score-good">
+                                86%
+                            </strong>
+
+                        </div>
+
+
+                        <div class="history-row">
+
+                            <div class="history-left">
+
+                                <div class="history-icon">
+                                    ☕
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Java Developer
+                                    </strong>
+
+                                    <small>
+                                        Yesterday • 10 Questions
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                            <strong class="score-average">
+                                78%
+                            </strong>
+
+                        </div>
+
+
+                        <div class="history-row">
+
+                            <div class="history-left">
+
+                                <div class="history-icon">
+                                    👔
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        HR Interview
+                                    </strong>
+
+                                    <small>
+                                        2 days ago • 8 Questions
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                            <strong class="score-good">
+                                82%
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- PROGRESS -->
+
+                    <div class="dashboard-card">
+
+
+                        <div class="card-header">
+
+                            <h2>
+                                Your Progress
+                            </h2>
+
+                            <span class="month">
+                                This Month
+                            </span>
+
+                        </div>
+
+
+                        <div class="progress-item">
+
+                            <div>
+
+                                <span>
+                                    Technical Skills
+                                </span>
+
+                                <strong>
+                                    85%
+                                </strong>
+
+                            </div>
+
+                            <div class="progress-track">
+
+                                <div style="width:85%">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="progress-item">
+
+                            <div>
+
+                                <span>
+                                    Communication
+                                </span>
+
+                                <strong>
+                                    72%
+                                </strong>
+
+                            </div>
+
+                            <div class="progress-track">
+
+                                <div style="width:72%">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="progress-item">
+
+                            <div>
+
+                                <span>
+                                    Problem Solving
+                                </span>
+
+                                <strong>
+                                    80%
+                                </strong>
+
+                            </div>
+
+                            <div class="progress-track">
+
+                                <div style="width:80%">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="progress-item">
+
+                            <div>
+
+                                <span>
+                                    Confidence
+                                </span>
+
+                                <strong>
+                                    76%
+                                </strong>
+
+                            </div>
+
+                            <div class="progress-track">
+
+                                <div style="width:76%">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                </section>
+
+
+            </div>
+
+        </main>
+
+
+        <script>
+
+
+            // THEME
+
+            function toggleTheme() {
+
+                document.body.classList.toggle("dark");
+
+                const theme =
+                    document.body.classList.contains("dark")
+                        ? "dark"
+                        : "light";
+
+                localStorage.setItem(
+                    "theme",
+                    theme
+                );
+
+            }
+
+
+            if (
+                localStorage.getItem("theme")
+                === "dark"
+            ) {
+
+                document.body.classList.add("dark");
+
+            }
+
+
+            // MOBILE SIDEBAR
+
+            function toggleSidebar() {
+
+                document
+                    .getElementById("sidebar")
+                    .classList.toggle("show");
+
+            }
+
+
+            // USER NAME
+
+            const user =
+                JSON.parse(
+                    localStorage.getItem("aiUser")
+                );
+
+            if (user) {
+
+                document.getElementById(
+                    "headerName"
+                ).innerText = user.name;
+
+            }
+
+
+            // ROLE
+
+            let selectedRole =
+                localStorage.getItem(
+                    "selectedRole"
+                ) || "";
+
+
+            function selectRole(role) {
+
+                selectedRole = role;
+
+                localStorage.setItem(
+                    "selectedRole",
+                    role
+                );
+
+                alert(
+                    role +
+                    " selected successfully!"
+                );
+
+            }
+
+
+            // START
+
+            function startInterview() {
+
+                if (!selectedRole) {
+
+                    alert(
+                        "Please select a job role first."
+                    );
+
+                    return;
+
+                }
+
+
+                window.location.href =
+                    "interview.html";
+
+            }
+
+
+            // LOGOUT
+
+            function logout() {
+
+                localStorage.removeItem(
+                    "isLoggedIn"
+                );
+
+                localStorage.removeItem(
+                    "selectedRole"
+                );
+
+                window.location.href =
+                    "index.html";
+
+            }
+
+        </script>
+
+    </body>
+
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+        <meta charset="UTF-8">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Coding Practice | InterviewPro</title>
+
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/interview.css">
+        <link rel="stylesheet" href="css/responsive.css">
+
+    </head>
+
+    <body class="practice-page">
+
+
+        <header class="practice-header">
+
+            <a href="dashboard.html" class="brand">
+
+                <span class="brand-icon">AI</span>
+
+                <span>
+                    Interview<span class="highlight">Pro</span>
+                </span>
+
+            </a>
+
+
+            <div class="practice-header-title">
+
+                <span>⌨️ CODING PRACTICE</span>
+
+                <h2>
+                    Solve Coding Problems
+                </h2>
+
+            </div>
+
+
+            <a href="dashboard.html" class="btn btn-outline">
+
+                Dashboard
+
+            </a>
+
+        </header>
+
+
+        <main class="coding-container">
+
+
+            <div class="coding-sidebar">
+
+
+                <h3>
+                    Problems
+                </h3>
+
+
+                <button class="coding-problem active" onclick="loadProblem(0)">
+
+                    <span>
+                        01
+                    </span>
+
+                    Reverse a String
+
+                </button>
+
+
+                <button class="coding-problem" onclick="loadProblem(1)">
+
+                    <span>
+                        02
+                    </span>
+
+                    Check Prime Number
+
+                </button>
+
+
+                <button class="coding-problem" onclick="loadProblem(2)">
+
+                    <span>
+                        03
+                    </span>
+
+                    Find Largest Number
+
+                </button>
+
+
+                <button class="coding-problem" onclick="loadProblem(3)">
+
+                    <span>
+                        04
+                    </span>
+
+                    Check Palindrome
+
+                </button>
+
+
+            </div>
+
+
+            <div class="coding-main">
+
+
+                <div class="coding-question">
+
+
+                    <span>
+                        EASY
+                    </span>
+
+
+                    <h1 id="codingTitle">
+                        Reverse a String
+                    </h1>
+
+
+                    <p id="codingDescription">
+
+                        Write a program to reverse a given
+                        string without using a built-in
+                        reverse function.
+
+                    </p>
+
+
+                    <div class="example-box">
+
+                        <strong>
+                            Example
+                        </strong>
+
+                        <p id="codingExample">
+                            Input: Hello
+                            <br>
+                            Output: olleH
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="code-editor">
+
+
+                    <div class="editor-header">
+
+                        <span>
+                            Java
+                        </span>
+
+                        <span>
+                            ● ● ●
+                        </span>
+
+                    </div>
+
+
+                    <textarea id="codeBox">public class Main {
+
+    public static void main(String[] args) {
+
+        // Write your solution here
+
+    }
+
+}</textarea>
+
+
+                    <div class="editor-footer">
+
+                        <button class="btn btn-primary" onclick="runCode()">
+
+                            ▶ Run Code
+
+                        </button>
+
+
+                        <button class="btn btn-outline" onclick="clearCode()">
+
+                            Clear
+
+                        </button>
+
+                    </div>
+
+
+                </div>
+
+
+                <div id="codingOutput" class="coding-output">
+
+                    <strong>
+                        Output
+                    </strong>
+
+                    <p>
+                        Run your code to see the output.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </main>
+
+
+        <script>
+
+            function toggleTheme() {
+
+                document.body.classList.toggle("dark");
+
+                localStorage.setItem(
+                    "theme",
+                    document.body.classList.contains("dark")
+                        ? "dark"
+                        : "light"
+                );
+
+            }
+
+
+            if (
+                localStorage.getItem("theme")
+                === "dark"
+            ) {
+
+                document.body.classList.add("dark");
+
+            }
+
+
+            const problems = [
+
+                {
+                    title: "Reverse a String",
+
+                    description:
+                        "Write a program to reverse a given string without using a built-in reverse function.",
+
+                    example:
+                        "Input: Hello<br>Output: olleH",
+
+                    code:
+                        `public class Main {
+
+    public static void main(String[] args) {
+
+        String text = "Hello";
+
+        String reverse = "";
+
+        for(int i = text.length() - 1; i >= 0; i--) {
+
+            reverse += text.charAt(i);
+
+        }
+
+        System.out.println(reverse);
+
+    }
+
+}`
+
+                },
+
+
+                {
+                    title: "Check Prime Number",
+
+                    description:
+                        "Write a Java program to check whether a number is prime or not.",
+
+                    example:
+                        "Input: 7<br>Output: Prime",
+
+                    code:
+                        `public class Main {
+
+    public static void main(String[] args) {
+
+        int number = 7;
+
+        boolean prime = true;
+
+        for(int i = 2; i < number; i++) {
+
+            if(number % i == 0) {
+
+                prime = false;
+                break;
+
+            }
+
+        }
+
+        if(prime)
+            System.out.println("Prime");
+        else
+            System.out.println("Not Prime");
+
+    }
+
+}`
+
+                },
+
+
+                {
+                    title: "Find Largest Number",
+
+                    description:
+                        "Write a program to find the largest number from an array.",
+
+                    example:
+                        "Input: 10, 25, 15<br>Output: 25",
+
+                    code:
+                        `public class Main {
+
+    public static void main(String[] args) {
+
+        int[] numbers = {10, 25, 15};
+
+        int largest = numbers[0];
+
+        for(int number : numbers) {
+
+            if(number > largest) {
+
+                largest = number;
+
+            }
+
+        }
+
+        System.out.println(largest);
+
+    }
+
+}`
+
+                },
+
+
+                {
+                    title: "Check Palindrome",
+
+                    description:
+                        "Write a program to check whether a string is a palindrome.",
+
+                    example:
+                        "Input: madam<br>Output: Palindrome",
+
+                    code:
+                        `public class Main {
+
+    public static void main(String[] args) {
+
+        String text = "madam";
+
+        String reverse = "";
+
+        for(int i = text.length() - 1; i >= 0; i--) {
+
+            reverse += text.charAt(i);
+
+        }
+
+        if(text.equals(reverse))
+            System.out.println("Palindrome");
+        else
+            System.out.println("Not Palindrome");
+
+    }
+
+}`
+
+                }
+
+            ];
+
+            function loadProblem(index) {
+
+                const problem =
+                    problems[index];
+
+
+                document.getElementById(
+                    "codingTitle"
+                ).innerText =
+                    problem.title;
+
+
+                document.getElementById(
+                    "codingDescription"
+                ).innerText =
+                    problem.description;
+
+
+                document.getElementById(
+                    "codingExample"
+                ).innerHTML =
+                    problem.example;
+
+
+                document.getElementById(
+                    "codeBox"
+                ).value =
+                    problem.code;
+
+
+                document
+                    .querySelectorAll(".coding-problem")
+                    .forEach(
+                        btn =>
+                            btn.classList.remove("active")
+                    );
+
+
+                document
+                    .querySelectorAll(".coding-problem")
+                [index]
+                    .classList.add("active");
+
+
+                document.getElementById(
+                    "codingOutput"
+                ).innerHTML = `
+
+        <strong>
+            Output
+        </strong>
+
+        <p>
+            Run your code to see the output.
+        </p>
+
+    `;
+
+            }
+
+
+            function runCode() {
+
+                const output =
+                    document.getElementById(
+                        "codingOutput"
+                    );
+
+
+                output.innerHTML = `
+
+        <strong>
+            Output
+        </strong>
+
+        <p class="success-text">
+            ✓ Code submitted successfully!
+        </p>
+
+        <p>
+            Frontend demo: real Java execution
+            will be connected with backend/compiler
+            in the next development stage.
+        </p>
+
+    `;
+
+            }
+
+
+            function clearCode() {
+
+                document.getElementById(
+                    "codeBox"
+                ).value = "";
+
+            }
+
+        </script>
+
+    </body>
+
+</html>

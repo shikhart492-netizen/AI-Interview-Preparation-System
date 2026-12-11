@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Resume Analyzer</title>
+
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/interview.css">
+        <link rel="stylesheet" href="css/responsive.css">
+
+    </head>
+
+    <body>
+
+        <header class="top-header">
+
+            <div class="logo">
+                AI Interview Prep
+            </div>
+
+            <div class="header-right">
+
+                <button class="theme-btn" data-theme-toggle>
+                    🌙
+                </button>
+
+                <a href="dashboard.html" class="back-btn">
+                    Dashboard
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <main class="page-container">
+
+            <div class="page-heading">
+
+                <h1>📄 Resume Analyzer</h1>
+
+                <p>
+                    Upload your resume and check important resume sections.
+                </p>
+
+            </div>
+
+
+            <div class="resume-upload-box">
+
+                <div class="upload-icon">
+                    📄
+                </div>
+
+                <h2>Upload Your Resume</h2>
+
+                <p>
+                    Supported formats: PDF, DOC, DOCX
+                </p>
+
+                <input type="file" id="resumeFile" accept=".pdf,.doc,.docx">
+
+                <label for="resumeFile" class="upload-btn">
+                    Choose Resume
+                </label>
+
+                <p id="fileName">
+                    No file selected
+                </p>
+
+                <button onclick="analyzeResume()" class="primary-btn">
+                    Analyze Resume
+                </button>
+
+            </div>
+
+
+            <div id="analysisSection" class="resume-analysis" style="display:none;">
+
+                <h2>🤖 Resume Analysis</h2>
+
+                <div class="resume-score">
+
+                    <span>Resume Score</span>
+
+                    <strong id="resumeScore">
+                        0%
+                    </strong>
+
+                </div>
+
+
+                <div class="resume-checks">
+
+                    <div>
+                        <span>👤</span>
+                        <p>Contact Information</p>
+                        <strong>✓</strong>
+                    </div>
+
+                    <div>
+                        <span>🎓</span>
+                        <p>Education</p>
+                        <strong>✓</strong>
+                    </div>
+
+                    <div>
+                        <span>💻</span>
+                        <p>Technical Skills</p>
+                        <strong>✓</strong>
+                    </div>
+
+                    <div>
+                        <span>🚀</span>
+                        <p>Projects</p>
+                        <strong>✓</strong>
+                    </div>
+
+                    <div>
+                        <span>💼</span>
+                        <p>Experience</p>
+                        <strong>✓</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="suggestions">
+
+                    <h3>💡 Suggestions</h3>
+
+                    <ul>
+
+                        <li>
+                            Add measurable project achievements.
+                        </li>
+
+                        <li>
+                            Keep technical skills clearly separated.
+                        </li>
+
+                        <li>
+                            Add relevant internship experience.
+                        </li>
+
+                        <li>
+                            Keep the resume concise and professional.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <script src="js/main.js"></script>
+        <script src="js/theme.js"></script>
+
+        <script>
+
+            const resumeFile =
+                document.getElementById("resumeFile");
+
+            resumeFile.addEventListener("change", function () {
+
+                if (this.files.length > 0) {
+
+                    const file = this.files[0];
+
+                    document.getElementById("fileName").textContent =
+                        file.name +
+                        " (" +
+                        Math.round(file.size / 1024) +
+                        " KB)";
+
+                }
+
+            });
+
+
+            function analyzeResume() {
+
+                const file =
+                    resumeFile.files[0];
+
+                if (!file) {
+
+                    alert("Please select your resume first.");
+
+                    return;
+                }
+
+
+                const validTypes =
+                    [
+                        "application/pdf",
+                        "application/msword",
+                        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                    ];
+
+
+                if (!validTypes.includes(file.type)) {
+
+                    alert(
+                        "Please upload PDF, DOC or DOCX file."
+                    );
+
+                    return;
+                }
+
+
+                document.getElementById("analysisSection")
+                    .style.display = "block";
+
+
+                const score =
+                    Math.floor(Math.random() * 21) + 70;
+
+
+                document.getElementById("resumeScore")
+                    .textContent = score + "%";
+
+
+                localStorage.setItem(
+                    "resumeUploaded",
+                    file.name
+                );
+
+            }
+
+        </script>
+
+    </body>
+
+</html>

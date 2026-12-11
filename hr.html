@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+        <meta charset="UTF-8">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>HR Interview | InterviewPro</title>
+
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/interview.css">
+        <link rel="stylesheet" href="css/responsive.css">
+
+    </head>
+
+    <body class="practice-page">
+
+
+        <header class="practice-header">
+
+            <a href="dashboard.html" class="brand">
+
+                <span class="brand-icon">AI</span>
+
+                <span>
+                    Interview<span class="highlight">Pro</span>
+                </span>
+
+            </a>
+
+
+            <div class="practice-header-title">
+
+                <span>👔 HR INTERVIEW</span>
+
+                <h2>
+                    Build Your Interview Confidence
+                </h2>
+
+            </div>
+
+
+            <a href="dashboard.html" class="btn btn-outline">
+
+                Dashboard
+
+            </a>
+
+        </header>
+
+
+        <main class="practice-container">
+
+
+            <div class="practice-intro">
+
+                <span>HR PREPARATION</span>
+
+                <h1>
+                    Common HR Interview Questions
+                </h1>
+
+                <p>
+                    Practice answering common questions asked
+                    during fresher interviews.
+                </p>
+
+            </div>
+
+
+            <section class="hr-question-card">
+
+
+                <div class="hr-top">
+
+                    <span>
+                        HR QUESTION
+                    </span>
+
+                    <strong id="hrCount">
+                        1 / 8
+                    </strong>
+
+                </div>
+
+
+                <div class="hr-icon">
+                    👔
+                </div>
+
+
+                <h1 id="hrQuestion">
+                    Tell me about yourself.
+                </h1>
+
+
+                <p class="hr-tip">
+                    💡 Tip: Give a short introduction covering
+                    your education, skills, projects and career goal.
+                </p>
+
+
+                <textarea id="hrAnswer" placeholder="Write your answer here..."></textarea>
+
+
+                <div class="answer-footer">
+
+                    <span id="hrWordCount">
+                        0 words
+                    </span>
+
+                </div>
+
+
+                <div class="hr-buttons">
+
+                    <button class="btn btn-outline" onclick="showHRAnswer()">
+
+                        Show Sample Answer
+
+                    </button>
+
+
+                    <button class="btn btn-primary" onclick="nextHRQuestion()">
+
+                        Next Question →
+
+                    </button>
+
+                </div>
+
+
+                <div id="sampleAnswer" class="sample-answer">
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+
+        <script>
+
+            function toggleTheme() {
+
+                document.body.classList.toggle("dark");
+
+                localStorage.setItem(
+                    "theme",
+                    document.body.classList.contains("dark")
+                        ? "dark"
+                        : "light"
+                );
+
+            }
+
+
+            if (
+                localStorage.getItem("theme")
+                === "dark"
+            ) {
+
+                document.body.classList.add("dark");
+
+            }
+
+
+            const hrQuestions = [
+
+                {
+                    q: "Tell me about yourself.",
+                    tip: "Mention your education, skills, projects and career goal.",
+                    answer:
+                        "I am a BCA student with an interest in web development and software development. I have worked on projects using HTML, CSS, JavaScript and Java. I am continuously improving my technical and communication skills and I am looking forward to starting my professional career."
+                },
+
+                {
+                    q: "Why should we hire you?",
+                    tip: "Talk about your skills, learning attitude and projects.",
+                    answer:
+                        "As a fresher, I bring a strong willingness to learn, a positive attitude and practical project experience. I am comfortable learning new technologies and working consistently to improve my skills."
+                },
+
+                {
+                    q: "What are your strengths?",
+                    tip: "Choose 2–3 genuine strengths.",
+                    answer:
+                        "My strengths are that I am a quick learner, consistent with my work and willing to learn from mistakes. I also enjoy solving technical problems and improving my skills."
+                },
+
+                {
+                    q: "What is your weakness?",
+                    tip: "Mention a real weakness and explain how you are improving it.",
+                    answer:
+                        "One area I am improving is my communication skills. I am working on this by practicing English speaking and participating more in discussions."
+                },
+
+                {
+                    q: "Where do you see yourself in five years?",
+                    tip: "Connect your answer with your career.",
+                    answer:
+                        "In five years, I want to become a skilled software professional who can independently handle projects, contribute to a team and continuously learn new technologies."
+                },
+
+                {
+                    q: "Why do you want to join our company?",
+                    tip: "Talk about learning and contribution.",
+                    answer:
+                        "I want to join the company because it provides an environment where I can learn from experienced professionals, work on real projects and contribute my skills while developing professionally."
+                },
+
+                {
+                    q: "Are you comfortable working in a team?",
+                    tip: "Mention collaboration and communication.",
+                    answer:
+                        "Yes. I am comfortable working in a team. I believe good communication, responsibility and helping each other are important for completing a project successfully."
+                },
+
+                {
+                    q: "Do you have any questions for us?",
+                    tip: "Ask about learning, role or team.",
+                    answer:
+                        "Yes. I would like to know what technologies the team primarily works with and what learning opportunities are available for freshers."
+                }
+
+            ];
+
+
+            let hrIndex = 0;
+
+
+            function showHRQuestion() {
+
+                const question =
+                    hrQuestions[hrIndex];
+
+
+                document.getElementById(
+                    "hrQuestion"
+                ).innerText = question.q;
+
+
+                document.getElementById(
+                    "hrCount"
+                ).innerText =
+                    `${hrIndex + 1} / ${hrQuestions.length}`;
+
+
+                document.getElementById(
+                    "hrAnswer"
+                ).value = "";
+
+
+                document.getElementById(
+                    "sampleAnswer"
+                ).innerHTML = "";
+
+
+                document.querySelector(
+                    ".hr-tip"
+                ).innerText =
+                    "💡 Tip: " + question.tip;
+
+            }
+
+
+            function showHRAnswer() {
+
+                const answer =
+                    hrQuestions[hrIndex].answer;
+
+
+                document.getElementById(
+                    "sampleAnswer"
+                ).innerHTML = `
+
+        <strong>Sample Answer:</strong>
+
+        <p>${answer}</p>
+
+    `;
+
+            }
+
+
+            function nextHRQuestion() {
+
+                hrIndex++;
+
+
+                if (
+                    hrIndex >= hrQuestions.length
+                ) {
+
+                    document.querySelector(
+                        ".hr-question-card"
+                    ).innerHTML = `
+
+            <div class="result-box">
+
+                <div class="result-icon">
+                    🎉
+                </div>
+
+                <h1>
+                    HR Practice Completed!
+                </h1>
+
+                <p>
+                    You completed all HR questions.
+                </p>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="location.reload()">
+
+                    Practice Again
+
+                </button>
+
+            </div>
+
+        `;
+
+                    return;
+
+                }
+
+
+                showHRQuestion();
+
+            }
+
+
+            document
+                .getElementById("hrAnswer")
+                .addEventListener(
+                    "input",
+                    function () {
+
+                        const words =
+                            this.value
+                                .trim()
+                                .split(/\s+/)
+                                .filter(Boolean)
+                                .length;
+
+                        document.getElementById(
+                            "hrWordCount"
+                        ).innerText =
+                            words + " words";
+
+                    }
+                );
+
+
+            showHRQuestion();
+
+        </script>
+
+    </body>
+
+</html>

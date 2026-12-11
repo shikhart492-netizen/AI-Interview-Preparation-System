@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+        <meta charset="UTF-8">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Login | AI InterviewPro</title>
+
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/responsive.css">
+
+    </head>
+
+    <body class="auth-page">
+
+
+        <div class="auth-wrapper">
+
+
+            <!-- LEFT SIDE -->
+
+            <div class="auth-info">
+
+                <a href="index.html" class="brand">
+
+                    <span class="brand-icon">AI</span>
+
+                    <span>
+                        Interview<span class="highlight">Pro</span>
+                    </span>
+
+                </a>
+
+                <div class="auth-info-content">
+
+                    <span>WELCOME BACK 👋</span>
+
+                    <h1>
+                        Continue Your
+                        Interview Journey.
+                    </h1>
+
+                    <p>
+                        Practice more, improve your skills and
+                        become confident for your next interview.
+                    </p>
+
+                </div>
+
+                <div class="auth-ai">
+                    🤖
+                </div>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <div class="auth-card">
+
+                <div class="auth-heading">
+
+                    <h2>Welcome Back</h2>
+
+                    <p>
+                        Login to continue your preparation.
+                    </p>
+
+                </div>
+
+
+                <form id="loginForm">
+
+
+                    <div class="input-group">
+
+                        <label>Email Address</label>
+
+                        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <div class="password-label">
+
+                            <label>Password</label>
+
+                            <a href="#">
+                                Forgot password?
+                            </a>
+
+                        </div>
+
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+                    </div>
+
+
+                    <button type="submit" class="btn btn-primary full-btn">
+
+                        Login to Dashboard →
+
+                    </button>
+
+
+                </form>
+
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+
+                <p class="auth-switch">
+
+                    Don't have an account?
+
+                    <a href="register.html">
+                        Create Account
+                    </a>
+
+                </p>
+
+
+                <a href="index.html" class="back-home">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <script>
+
+            function toggleTheme() {
+
+                document.body.classList.toggle("dark");
+
+                localStorage.setItem(
+                    "theme",
+                    document.body.classList.contains("dark")
+                        ? "dark"
+                        : "light"
+                );
+
+            }
+
+
+            const savedTheme = localStorage.getItem("theme");
+
+            if (savedTheme === "dark") {
+
+                document.body.classList.add("dark");
+
+            }
+
+
+            document
+                .getElementById("loginForm")
+                .addEventListener("submit", function (event) {
+
+                    event.preventDefault();
+
+                    const email =
+                        document.getElementById("loginEmail").value;
+
+                    const password =
+                        document.getElementById("loginPassword").value;
+
+
+                    const user =
+                        JSON.parse(
+                            localStorage.getItem("aiUser")
+                        );
+
+
+                    if (!user) {
+
+                        alert(
+                            "Account not found. Please register first."
+                        );
+
+                        return;
+
+                    }
+
+
+                    if (
+                        email === user.email &&
+                        password === user.password
+                    ) {
+
+                        localStorage.setItem(
+                            "isLoggedIn",
+                            "true"
+                        );
+
+                        alert("Login successful!");
+
+                        window.location.href =
+                            "dashboard.html";
+
+                    } else {
+
+                        alert(
+                            "Invalid email or password."
+                        );
+
+                    }
+
+                });
+
+        </script>
+
+    </body>
+
+</html>

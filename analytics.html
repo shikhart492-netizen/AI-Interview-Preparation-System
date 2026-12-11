@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Performance Analytics</title>
+
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/interview.css">
+        <link rel="stylesheet" href="css/responsive.css">
+
+    </head>
+
+    <body>
+
+        <header class="top-header">
+
+            <div class="logo">
+                AI Interview Prep
+            </div>
+
+            <div class="header-right">
+
+                <button class="theme-btn" data-theme-toggle>
+                    🌙
+                </button>
+
+                <a href="dashboard.html" class="back-btn">
+                    Dashboard
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <main class="page-container">
+
+            <div class="page-heading">
+
+                <h1>📊 Performance Analytics</h1>
+
+                <p>
+                    Understand your interview performance and progress.
+                </p>
+
+            </div>
+
+
+            <div class="analytics-cards">
+
+                <div class="analytics-card">
+                    <span>🎤</span>
+                    <h3 id="total">0</h3>
+                    <p>Interviews</p>
+                </div>
+
+                <div class="analytics-card">
+                    <span>📈</span>
+                    <h3 id="average">0%</h3>
+                    <p>Average Score</p>
+                </div>
+
+                <div class="analytics-card">
+                    <span>🏆</span>
+                    <h3 id="best">0%</h3>
+                    <p>Best Score</p>
+                </div>
+
+                <div class="analytics-card">
+                    <span>🎯</span>
+                    <h3 id="progress">0%</h3>
+                    <p>Progress</p>
+                </div>
+
+            </div>
+
+
+            <div class="chart-box">
+
+                <h2>Interview Performance</h2>
+
+                <div id="chart" class="performance-chart"></div>
+
+            </div>
+
+
+            <div class="recommendation-box">
+
+                <h2>💡 AI Recommendations</h2>
+
+                <ul id="recommendations">
+                    <li>Complete an interview to get recommendations.</li>
+                </ul>
+
+            </div>
+
+        </main>
+
+
+        <script src="js/main.js"></script>
+        <script src="js/theme.js"></script>
+
+        <script>
+
+            function loadAnalytics() {
+
+                let history =
+                    JSON.parse(localStorage.getItem("interviewHistory")) || [];
+
+                document.getElementById("total").textContent =
+                    history.length;
+
+                if (history.length === 0) {
+                    return;
+                }
+
+                let scores =
+                    history.map(item => Number(item.score) || 0);
+
+                let average =
+                    Math.round(
+                        scores.reduce((a, b) => a + b, 0)
+                        / scores.length
+                    );
+
+                let best = Math.max(...scores);
+
+                document.getElementById("average").textContent =
+                    average + "%";
+
+                document.getElementById("best").textContent =
+                    best + "%";
+
+                document.getElementById("progress").textContent =
+                    average + "%";
+
+
+                const chart =
+                    document.getElementById("chart");
+
+                chart.innerHTML = history.map((item, index) => {
+
+                    let score = Number(item.score) || 0;
+
+                    return `
+            <div class="chart-column">
+
+                <div
+                    class="chart-bar"
+                    style="height:${Math.max(score, 5)}%"
+                    title="${score}%"
+                >
+                    <span>${score}%</span>
+                </div>
+
+                <small>
+                    ${index + 1}
+                </small>
+
+            </div>
+        `;
+
+                }).join("");
+
+
+                let recommendations = [];
+
+                if (average < 50) {
+
+                    recommendations.push(
+                        "Practice more basic interview questions."
+                    );
+
+                    recommendations.push(
+                        "Improve your technical fundamentals."
+                    );
+
+                } else if (average < 80) {
+
+                    recommendations.push(
+                        "Your performance is improving. Keep practicing."
+                    );
+
+                    recommendations.push(
+                        "Try technical and HR practice regularly."
+                    );
+
+                } else {
+
+                    recommendations.push(
+                        "Excellent performance. Keep maintaining consistency."
+                    );
+
+                    recommendations.push(
+                        "Try advanced technical questions."
+                    );
+
+                }
+
+                document.getElementById("recommendations").innerHTML =
+                    recommendations
+                        .map(item => `<li>${item}</li>`)
+                        .join("");
+
+            }
+
+            loadAnalytics();
+
+        </script>
+
+    </body>
+
+</html>

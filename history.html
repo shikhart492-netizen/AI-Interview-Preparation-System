@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Interview History</title>
+
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/interview.css">
+        <link rel="stylesheet" href="css/responsive.css">
+    </head>
+
+    <body>
+
+        <header class="top-header">
+            <div class="logo">AI Interview Prep</div>
+
+            <div class="header-right">
+                <button class="theme-btn" data-theme-toggle>🌙</button>
+                <a href="dashboard.html" class="back-btn">Dashboard</a>
+            </div>
+        </header>
+
+        <main class="page-container">
+
+            <div class="page-heading">
+                <h1>📜 Interview History</h1>
+                <p>Track your previous interview attempts and scores.</p>
+            </div>
+
+            <div class="history-summary">
+
+                <div class="summary-card">
+                    <h3>Total Interviews</h3>
+                    <strong id="totalInterviews">0</strong>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Average Score</h3>
+                    <strong id="averageScore">0%</strong>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Best Score</h3>
+                    <strong id="bestScore">0%</strong>
+                </div>
+
+            </div>
+
+            <div class="history-box">
+
+                <div class="history-top">
+                    <h2>Recent Interviews</h2>
+
+                    <input type="text" id="historySearch" placeholder="Search role...">
+                </div>
+
+                <div id="historyList"></div>
+
+            </div>
+
+        </main>
+
+        <script src="js/main.js"></script>
+        <script src="js/theme.js"></script>
+
+        <script>
+
+            function loadHistory() {
+
+                let history =
+                    JSON.parse(localStorage.getItem("interviewHistory")) || [];
+
+                const list = document.getElementById("historyList");
+
+                document.getElementById("totalInterviews").textContent =
+                    history.length;
+
+                if (history.length === 0) {
+
+                    document.getElementById("averageScore").textContent = "0%";
+                    document.getElementById("bestScore").textContent = "0%";
+
+                    list.innerHTML = `
+            <div class="empty-state">
+                <h3>📭 No interviews yet</h3>
+                <p>Complete your first mock interview to see your history.</p>
+                <a href="interview.html" class="primary-btn">
+                    Start Interview
+                </a>
+            </div>
+        `;
+
+                    return;
+                }
+
+                let scores = history.map(item => Number(item.score) || 0);
+
+                let average =
+                    Math.round(
+                        scores.reduce((a, b) => a + b, 0) / scores.length
+                    );
+
+                let best = Math.max(...scores);
+
+                document.getElementById("averageScore").textContent =
+                    average + "%";
+
+                document.getElementById("bestScore").textContent =
+                    best + "%";
+
+                displayHistory(history);
+            }
+
+
+            function displayHistory(history) {
+
+                const list = document.getElementById("historyList");
+
+                if (history.length === 0) {
+
+                    list.innerHTML = `
+            <div class="empty-state">
+                <h3>No matching interview found</h3>
+            </div>
+        `;
+
+                    return;
+                }
+
+                list.innerHTML = history.map((item, index) => {
+
+                    let score = Number(item.score) || 0;
+
+                    return `
+            <div class="history-item">
+
+                <div class="history-icon">
+                    🎤
+                </div>
+
+                <div class="history-info">
+                    <h3>${item.role || "Software Developer"}</h3>
+
+                    <p>
+                        ${item.date || "Recent Interview"}
+                    </p>
+
+                    <small>
+                        ${item.answers || 0} answers attempted
+                    </small>
+                </div>
+
+                <div class="history-score">
+                    <strong>${score}%</strong>
+                    <span>Score</span>
+                </div>
+
+            </div>
+        `;
+
+                }).join("");
+            }
+
+
+            document.getElementById("historySearch").addEventListener(
+                "input",
+                function () {
+
+                    let search = this.value.toLowerCase();
+
+                    let history =
+                        JSON.parse(localStorage.getItem("interviewHistory")) || [];
+
+                    let filtered = history.filter(item =>
+                        (item.role || "")
+                            .toLowerCase()
+                            .includes(search)
+                    );
+
+                    displayHistory(filtered);
+                }
+            );
+
+
+            loadHistory();
+
+        </script>
+
+    </body>
+
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+        <meta charset="UTF-8">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Create Account | AI InterviewPro</title>
+
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/responsive.css">
+
+    </head>
+
+    <body class="auth-page">
+
+
+        <div class="auth-wrapper">
+
+
+            <!-- LEFT -->
+
+            <div class="auth-info">
+
+                <a href="index.html" class="brand">
+
+                    <span class="brand-icon">AI</span>
+
+                    <span>
+                        Interview<span class="highlight">Pro</span>
+                    </span>
+
+                </a>
+
+
+                <div class="auth-info-content">
+
+                    <span>START YOUR JOURNEY 🚀</span>
+
+                    <h1>
+                        Build Your
+                        Interview Confidence.
+                    </h1>
+
+                    <p>
+                        Create your account and get access to
+                        personalized interview preparation tools.
+                    </p>
+
+                </div>
+
+
+                <div class="auth-ai">
+                    🎯
+                </div>
+
+            </div>
+
+
+            <!-- REGISTER FORM -->
+
+            <div class="auth-card">
+
+                <div class="auth-heading">
+
+                    <h2>Create Account</h2>
+
+                    <p>
+                        Start your interview preparation today.
+                    </p>
+
+                </div>
+
+
+                <form id="registerForm">
+
+
+                    <div class="input-group">
+
+                        <label>Full Name</label>
+
+                        <input type="text" id="registerName" placeholder="Enter your full name" required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>Email Address</label>
+
+                        <input type="email" id="registerEmail" placeholder="Enter your email" required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>Password</label>
+
+                        <input type="password" id="registerPassword" placeholder="Create a password" required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>Confirm Password</label>
+
+                        <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+
+                    </div>
+
+
+                    <button type="submit" class="btn btn-primary full-btn">
+
+                        Create Account →
+
+                    </button>
+
+
+                </form>
+
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+
+                <p class="auth-switch">
+
+                    Already have an account?
+
+                    <a href="login.html">
+                        Login
+                    </a>
+
+                </p>
+
+
+                <a href="index.html" class="back-home">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <script>
+
+            function applyTheme() {
+
+                if (
+                    localStorage.getItem("theme")
+                    === "dark"
+                ) {
+
+                    document.body.classList.add("dark");
+
+                }
+
+            }
+
+            applyTheme();
+
+
+            document
+                .getElementById("registerForm")
+                .addEventListener("submit", function (event) {
+
+                    event.preventDefault();
+
+
+                    const name =
+                        document.getElementById(
+                            "registerName"
+                        ).value.trim();
+
+
+                    const email =
+                        document.getElementById(
+                            "registerEmail"
+                        ).value.trim();
+
+
+                    const password =
+                        document.getElementById(
+                            "registerPassword"
+                        ).value;
+
+
+                    const confirmPassword =
+                        document.getElementById(
+                            "confirmPassword"
+                        ).value;
+
+
+                    if (password !== confirmPassword) {
+
+                        alert(
+                            "Passwords do not match!"
+                        );
+
+                        return;
+
+                    }
+
+
+                    const user = {
+
+                        name: name,
+
+                        email: email,
+
+                        password: password
+
+                    };
+
+
+                    localStorage.setItem(
+                        "aiUser",
+                        JSON.stringify(user)
+                    );
+
+
+                    alert(
+                        "Account created successfully!"
+                    );
+
+
+                    window.location.href =
+                        "login.html";
+
+                });
+
+        </script>
+
+    </body>
+
+</html>

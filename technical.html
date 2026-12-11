@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+        <meta charset="UTF-8">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Technical Practice | InterviewPro</title>
+
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/interview.css">
+        <link rel="stylesheet" href="css/responsive.css">
+
+    </head>
+
+    <body class="practice-page">
+
+
+        <header class="practice-header">
+
+            <a href="dashboard.html" class="brand">
+
+                <span class="brand-icon">AI</span>
+
+                <span>
+                    Interview<span class="highlight">Pro</span>
+                </span>
+
+            </a>
+
+
+            <div class="practice-header-title">
+
+                <span>💻 TECHNICAL PRACTICE</span>
+
+                <h2>
+                    Improve Your Technical Skills
+                </h2>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button class="theme-toggle" onclick="toggleTheme()">
+
+                    🌙
+
+                </button>
+
+                <a href="dashboard.html" class="btn btn-outline">
+
+                    Dashboard
+
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <main class="practice-container">
+
+
+            <div class="practice-intro">
+
+                <span>TECHNICAL INTERVIEW</span>
+
+                <h1>
+                    Practice Technical Questions
+                </h1>
+
+                <p>
+                    Select a subject and test your knowledge
+                    with interview-focused questions.
+                </p>
+
+            </div>
+
+
+            <!-- SUBJECTS -->
+
+            <div class="subject-grid">
+
+
+                <button class="subject-card" onclick="startTechnical('Java')">
+
+                    <span>☕</span>
+
+                    <h3>Java</h3>
+
+                    <p>
+                        OOP, Classes, Inheritance,
+                        Collections and more.
+                    </p>
+
+                    <b>
+                        Start →
+                    </b>
+
+                </button>
+
+
+                <button class="subject-card" onclick="startTechnical('DBMS')">
+
+                    <span>🗄️</span>
+
+                    <h3>DBMS</h3>
+
+                    <p>
+                        SQL, Keys, Normalization,
+                        Transactions and more.
+                    </p>
+
+                    <b>
+                        Start →
+                    </b>
+
+                </button>
+
+
+                <button class="subject-card" onclick="startTechnical('Web Development')">
+
+                    <span>🌐</span>
+
+                    <h3>Web Development</h3>
+
+                    <p>
+                        HTML, CSS, JavaScript
+                        and frontend concepts.
+                    </p>
+
+                    <b>
+                        Start →
+                    </b>
+
+                </button>
+
+
+                <button class="subject-card" onclick="startTechnical('Computer Networks')">
+
+                    <span>🌐</span>
+
+                    <h3>Computer Networks</h3>
+
+                    <p>
+                        OSI, TCP/IP, protocols,
+                        routing and networking.
+                    </p>
+
+                    <b>
+                        Start →
+                    </b>
+
+                </button>
+
+
+                <button class="subject-card" onclick="startTechnical('Operating System')">
+
+                    <span>⚙️</span>
+
+                    <h3>Operating System</h3>
+
+                    <p>
+                        Processes, threads,
+                        memory and scheduling.
+                    </p>
+
+                    <b>
+                        Start →
+                    </b>
+
+                </button>
+
+
+                <button class="subject-card" onclick="startTechnical('DSA')">
+
+                    <span>🧠</span>
+
+                    <h3>DSA</h3>
+
+                    <p>
+                        Arrays, searching, sorting,
+                        stacks and queues.
+                    </p>
+
+                    <b>
+                        Start →
+                    </b>
+
+                </button>
+
+
+            </div>
+
+
+            <!-- QUESTION -->
+
+            <section id="technicalQuestion" class="practice-question-card" style="display:none;">
+
+
+                <div class="question-top">
+
+                    <span id="technicalSubject">
+                        Java
+                    </span>
+
+                    <span id="technicalCount">
+                        Question 1 / 5
+                    </span>
+
+                </div>
+
+
+                <h2 id="technicalQuestionText">
+                    Question
+                </h2>
+
+
+                <div id="technicalOptions" class="options-list">
+                </div>
+
+
+                <div class="question-buttons">
+
+                    <button class="btn btn-outline" onclick="backToSubjects()">
+
+                        ← Subjects
+
+                    </button>
+
+                    <button id="technicalNext" class="btn btn-primary" onclick="nextTechnicalQuestion()">
+
+                        Next Question →
+
+                    </button>
+
+                </div>
+
+
+                <div id="technicalFeedback" class="answer-feedback">
+                </div>
+
+            </section>
+
+
+        </main>
+
+
+        <script>
+
+            function toggleTheme() {
+
+                document.body.classList.toggle("dark");
+
+                localStorage.setItem(
+                    "theme",
+                    document.body.classList.contains("dark")
+                        ? "dark"
+                        : "light"
+                );
+
+            }
+
+
+            if (
+                localStorage.getItem("theme")
+                === "dark"
+            ) {
+
+                document.body.classList.add("dark");
+
+            }
+
+
+            const technicalQuestions = {
+
+                Java: [
+
+                    {
+                        q: "Which keyword is used to inherit a class in Java?",
+                        options: ["this", "super", "extends", "implements"],
+                        answer: 2
+                    },
+
+                    {
+                        q: "Which concept allows one interface to have multiple implementations?",
+                        options: ["Inheritance", "Polymorphism", "Encapsulation", "Compilation"],
+                        answer: 1
+                    },
+
+                    {
+                        q: "Which method is the entry point of a Java program?",
+                        options: ["start()", "run()", "main()", "execute()"],
+                        answer: 2
+                    },
+
+                    {
+                        q: "Which keyword is used to create an object?",
+                        options: ["class", "new", "object", "create"],
+                        answer: 1
+                    },
+
+                    {
+                        q: "Which keyword refers to the current object?",
+                        options: ["self", "current", "this", "super"],
+                        answer: 2
+                    }
+
+                ],
+
+
+                DBMS: [
+
+                    {
+                        q: "What does SQL stand for?",
+                        options: [
+                            "Structured Query Language",
+                            "Simple Query Language",
+                            "System Query Language",
+                            "Sequential Query Language"
+                        ],
+                        answer: 0
+                    },
+
+                    {
+                        q: "Which key uniquely identifies a row?",
+                        options: [
+                            "Foreign Key",
+                            "Primary Key",
+                            "Candidate Key",
+                            "Composite Key"
+                        ],
+                        answer: 1
+                    },
+
+                    {
+                        q: "Which command is used to retrieve data?",
+                        options: [
+                            "INSERT",
+                            "UPDATE",
+                            "SELECT",
+                            "DELETE"
+                        ],
+                        answer: 2
+                    },
+
+                    {
+                        q: "Which SQL command removes a table?",
+                        options: [
+                            "REMOVE",
+                            "DELETE",
+                            "DROP",
+                            "CLEAR"
+                        ],
+                        answer: 2
+                    },
+
+                    {
+                        q: "Which normal form removes repeating groups?",
+                        options: [
+                            "1NF",
+                            "2NF",
+                            "3NF",
+                            "BCNF"
+                        ],
+                        answer: 0
+                    }
+
+                ],
+
+
+                "Web Development": [
+
+                    {
+                        q: "Which language is used to structure a webpage?",
+                        options: ["CSS", "HTML", "JavaScript", "Java"],
+                        answer: 1
+                    },
+
+                    {
+                        q: "Which language is used for styling?",
+                        options: ["HTML", "CSS", "SQL", "Java"],
+                        answer: 1
+                    },
+
+                    {
+                        q: "Which language adds interactivity to webpages?",
+                        options: ["HTML", "CSS", "JavaScript", "SQL"],
+                        answer: 2
+                    },
+
+                    {
+                        q: "Which HTML tag creates a hyperlink?",
+                        options: ["<link>", "<a>", "<href>", "<url>"],
+                        answer: 1
+                    },
+
+                    {
+                        q: "Which CSS property changes text color?",
+                        options: ["font", "text-color", "color", "background"],
+                        answer: 2
+                    }
+
+                ],
+
+                "Computer Networks": [
+
+                    {
+                        q: "How many layers are in the OSI model?",
+                        options: ["5", "6", "7", "8"],
+                        answer: 2
+                    },
+
+                    {
+                        q: "Which protocol is used for web browsing?",
+                        options: ["HTTP", "FTP", "SMTP", "SSH"],
+                        answer: 0
+                    },
+
+                    {
+                        q: "What does IP stand for?",
+                        options: [
+                            "Internet Protocol",
+                            "Internet Process",
+                            "Internal Protocol",
+                            "Internet Program"
+                        ],
+                        answer: 0
+                    },
+
+                    {
+                        q: "Which device connects different networks?",
+                        options: [
+                            "Switch",
+                            "Router",
+                            "Hub",
+                            "Repeater"
+                        ],
+                        answer: 1
+                    },
+
+                    {
+                        q: "Which protocol is connection-oriented?",
+                        options: ["UDP", "TCP", "IP", "HTTP"],
+                        answer: 1
+                    }
+
+                ],
+
+                "Operating System": [
+
+                    {
+                        q: "What is a process?",
+                        options: [
+                            "Program in execution",
+                            "File",
+                            "Folder",
+                            "Compiler"
+                        ],
+                        answer: 0
+                    },
+
+                    {
+                        q: "Which is a process scheduling algorithm?",
+                        options: [
+                            "FIFO",
+                            "Round Robin",
+                            "Binary Search",
+                            "DFS"
+                        ],
+                        answer: 1
+                    },
+
+                    {
+                        q: "What is a thread?",
+                        options: [
+                            "Smallest unit of CPU execution",
+                            "Database",
+                            "File",
+                            "Compiler"
+                        ],
+                        answer: 0
+                    },
+
+                    {
+                        q: "Which manages memory?",
+                        options: [
+                            "Operating System",
+                            "Browser",
+                            "Compiler",
+                            "Editor"
+                        ],
+                        answer: 0
+                    },
+
+                    {
+                        q: "Deadlock involves how many necessary conditions?",
+                        options: ["2", "3", "4", "5"],
+                        answer: 2
+                    }
+
+                ],
+
+                DSA: [
+
+                    {
+                        q: "Which data structure follows LIFO?",
+                        options: ["Queue", "Stack", "Array", "Tree"],
+                        answer: 1
+                    },
+
+                    {
+                        q: "Which data structure follows FIFO?",
+                        options: ["Stack", "Queue", "Tree", "Graph"],
+                        answer: 1
+                    },
+
+                    {
+                        q: "Binary search works on?",
+                        options: [
+                            "Unsorted data",
+                            "Sorted data",
+                            "Only strings",
+                            "Only graphs"
+                        ],
+                        answer: 1
+                    },
+
+                    {
+                        q: "Which sorting algorithm repeatedly selects minimum element?",
+                        options: [
+                            "Bubble Sort",
+                            "Selection Sort",
+                            "Merge Sort",
+                            "Quick Sort"
+                        ],
+                        answer: 1
+                    },
+
+                    {
+                        q: "Which structure represents hierarchical data?",
+                        options: [
+                            "Array",
+                            "Queue",
+                            "Tree",
+                            "Stack"
+                        ],
+                        answer: 2
+                    }
+
+                ]
+
+            };
+
+
+            let currentSubject = "";
+            let currentTechnicalQuestion = 0;
+            let technicalScore = 0;
+
+
+            function startTechnical(subject) {
+
+                currentSubject = subject;
+                currentTechnicalQuestion = 0;
+                technicalScore = 0;
+
+                document.querySelector(
+                    ".subject-grid"
+                ).style.display = "none";
+
+                document.querySelector(
+                    ".practice-intro"
+                ).style.display = "none";
+
+                document.getElementById(
+                    "technicalQuestion"
+                ).style.display = "block";
+
+                showTechnicalQuestion();
+
+            }
+
+
+            function showTechnicalQuestion() {
+
+                const questions =
+                    technicalQuestions[currentSubject];
+
+                const current =
+                    questions[currentTechnicalQuestion];
+
+
+                document.getElementById(
+                    "technicalSubject"
+                ).innerText = currentSubject;
+
+
+                document.getElementById(
+                    "technicalCount"
+                ).innerText =
+                    `Question ${currentTechnicalQuestion + 1} / ${questions.length}`;
+
+
+                document.getElementById(
+                    "technicalQuestionText"
+                ).innerText = current.q;
+
+
+                const options =
+                    document.getElementById(
+                        "technicalOptions"
+                    );
+
+                options.innerHTML = "";
+
+
+                current.options.forEach(
+                    (option, index) => {
+
+                        const button =
+                            document.createElement("button");
+
+                        button.className =
+                            "option-button";
+
+                        button.innerText =
+                            option;
+
+                        button.onclick = function () {
+
+                            document
+                                .querySelectorAll(".option-button")
+                                .forEach(btn => {
+                                    btn.classList.remove("selected");
+                                });
+
+                            button.classList.add("selected");
+
+                            button.dataset.answer =
+                                index;
+
+                        };
+
+                        options.appendChild(button);
+
+                    }
+                );
+
+
+                document.getElementById(
+                    "technicalFeedback"
+                ).innerHTML = "";
+
+            }
+
+
+            function nextTechnicalQuestion() {
+
+                const selected =
+                    document.querySelector(
+                        ".option-button.selected"
+                    );
+
+
+                if (!selected) {
+
+                    alert(
+                        "Please select an answer."
+                    );
+
+                    return;
+
+                }
+
+
+                const selectedAnswer =
+                    Number(selected.dataset.answer);
+
+
+                const correctAnswer =
+                    technicalQuestions[currentSubject]
+                    [currentTechnicalQuestion]
+                        .answer;
+
+
+                if (
+                    selectedAnswer === correctAnswer
+                ) {
+
+                    technicalScore++;
+
+                    document.getElementById(
+                        "technicalFeedback"
+                    ).innerHTML =
+                        "✅ Correct answer!";
+
+                } else {
+
+                    document.getElementById(
+                        "technicalFeedback"
+                    ).innerHTML =
+                        "❌ Incorrect answer.";
+
+                }
+
+
+                setTimeout(() => {
+
+                    currentTechnicalQuestion++;
+
+                    if (
+                        currentTechnicalQuestion
+                        <
+                        technicalQuestions[currentSubject].length
+                    ) {
+
+                        showTechnicalQuestion();
+
+                    } else {
+
+                        showTechnicalResult();
+
+                    }
+
+                }, 600);
+
+            }
+
+
+            function showTechnicalResult() {
+
+                const total =
+                    technicalQuestions[currentSubject].length;
+
+
+                document.getElementById(
+                    "technicalQuestion"
+                ).innerHTML = `
+
+        <div class="result-box">
+
+            <div class="result-icon">
+                🎉
+            </div>
+
+            <h1>
+                Practice Completed!
+            </h1>
+
+            <p>
+                ${currentSubject} Practice
+            </p>
+
+            <div class="result-score">
+                ${technicalScore}/${total}
+            </div>
+
+            <p>
+                Your Score:
+                <strong>
+                    ${Math.round(
+                    technicalScore / total * 100
+                )}%
+                </strong>
+            </p>
+
+            <button
+                class="btn btn-primary"
+                onclick="location.reload()">
+
+                Practice Again
+
+            </button>
+
+        </div>
+
+    `;
+
+            }
+
+
+            function backToSubjects() {
+
+                location.reload();
+
+            }
+
+        </script>
+
+    </body>
+
+</html>

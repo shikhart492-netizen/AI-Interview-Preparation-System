@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Achievements</title>
+
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/interview.css">
+        <link rel="stylesheet" href="css/responsive.css">
+
+    </head>
+
+    <body>
+
+        <header class="top-header">
+
+            <div class="logo">
+                AI Interview Prep
+            </div>
+
+            <div class="header-right">
+
+                <button class="theme-btn" data-theme-toggle>
+                    🌙
+                </button>
+
+                <a href="dashboard.html" class="back-btn">
+                    Dashboard
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <main class="page-container">
+
+            <div class="page-heading">
+
+                <h1>🏆 Achievements</h1>
+
+                <p>
+                    Complete activities and unlock new badges.
+                </p>
+
+            </div>
+
+
+            <div class="achievement-grid">
+
+                <div class="achievement-card" id="badgeFirst">
+
+                    <div class="badge-icon">
+                        🎤
+                    </div>
+
+                    <h3>First Interview</h3>
+
+                    <p>
+                        Complete your first mock interview.
+                    </p>
+
+                    <span class="badge-status">
+                        Locked
+                    </span>
+
+                </div>
+
+
+                <div class="achievement-card" id="badgeFive">
+
+                    <div class="badge-icon">
+                        🔥
+                    </div>
+
+                    <h3>Interview Streak</h3>
+
+                    <p>
+                        Complete 5 interviews.
+                    </p>
+
+                    <span class="badge-status">
+                        Locked
+                    </span>
+
+                </div>
+
+
+                <div class="achievement-card" id="badgeScore">
+
+                    <div class="badge-icon">
+                        🏆
+                    </div>
+
+                    <h3>High Scorer</h3>
+
+                    <p>
+                        Score 80% or higher.
+                    </p>
+
+                    <span class="badge-status">
+                        Locked
+                    </span>
+
+                </div>
+
+
+                <div class="achievement-card">
+
+                    <div class="badge-icon">
+                        💻
+                    </div>
+
+                    <h3>Technical Explorer</h3>
+
+                    <p>
+                        Practice technical subjects.
+                    </p>
+
+                    <span class="badge-status unlocked">
+                        Available
+                    </span>
+
+                </div>
+
+
+                <div class="achievement-card">
+
+                    <div class="badge-icon">
+                        🧠
+                    </div>
+
+                    <h3>MCQ Learner</h3>
+
+                    <p>
+                        Complete MCQ practice sessions.
+                    </p>
+
+                    <span class="badge-status unlocked">
+                        Available
+                    </span>
+
+                </div>
+
+
+                <div class="achievement-card">
+
+                    <div class="badge-icon">
+                        📄
+                    </div>
+
+                    <h3>Resume Ready</h3>
+
+                    <p>
+                        Upload your resume.
+                    </p>
+
+                    <span class="badge-status" id="resumeBadge">
+                        Locked
+                    </span>
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <script src="js/main.js"></script>
+        <script src="js/theme.js"></script>
+
+        <script>
+
+            function unlock(id) {
+
+                const card =
+                    document.getElementById(id);
+
+                if (!card) return;
+
+                const status =
+                    card.querySelector(".badge-status");
+
+                status.textContent =
+                    "✓ Unlocked";
+
+                status.classList.add("unlocked");
+
+                card.classList.add("achievement-unlocked");
+            }
+
+
+            function loadAchievements() {
+
+                const history =
+                    JSON.parse(
+                        localStorage.getItem("interviewHistory")
+                    ) || [];
+
+
+                if (history.length >= 1) {
+
+                    unlock("badgeFirst");
+
+                }
+
+
+                if (history.length >= 5) {
+
+                    unlock("badgeFive");
+
+                }
+
+
+                const scores =
+                    history.map(
+                        item => Number(item.score) || 0
+                    );
+
+
+                if (scores.some(score => score >= 80)) {
+
+                    unlock("badgeScore");
+
+                }
+
+
+                if (localStorage.getItem("resumeUploaded")) {
+
+                    const badge =
+                        document.getElementById("resumeBadge");
+
+                    badge.textContent =
+                        "✓ Unlocked";
+
+                    badge.classList.add("unlocked");
+
+                }
+
+            }
+
+            loadAchievements();
+
+        </script>
+
+    </body>
+
+</html>
